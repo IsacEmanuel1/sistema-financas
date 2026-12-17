@@ -1,6 +1,6 @@
 import { Component, inject, input } from '@angular/core';
-import { FinancasService, Lancamento } from '../../../core/financas.service';
-import { reais, dataBr } from '../../../core/formato';
+import { FinancasService, Lancamento } from '../../../services/financas.service';
+import { reais, dataBr } from '../../../services/formato';
 
 @Component({
   selector: 'app-lancamentos-recentes',

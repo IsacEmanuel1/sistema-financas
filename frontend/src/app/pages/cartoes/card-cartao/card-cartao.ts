@@ -1,6 +1,6 @@
 import { Component, inject, input, output } from '@angular/core';
-import { FinancasService, Cartao } from '../../../core/financas.service';
-import { reais } from '../../../core/formato';
+import { FinancasService, Cartao } from '../../../services/financas.service';
+import { reais } from '../../../services/formato';
 
 @Component({
   selector: 'app-card-cartao',

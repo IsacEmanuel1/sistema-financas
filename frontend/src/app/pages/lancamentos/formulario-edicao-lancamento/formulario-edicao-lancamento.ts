@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Lancamento } from '../../../core/financas.service';
+import { Lancamento } from '../../../services/financas.service';
 import { SeletorPessoa } from '../../../shared/seletor-pessoa/seletor-pessoa';
 import { SeletorCartao } from '../../../shared/seletor-cartao/seletor-cartao';
 

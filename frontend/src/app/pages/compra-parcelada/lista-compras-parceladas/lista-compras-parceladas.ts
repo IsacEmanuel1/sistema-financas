@@ -1,6 +1,6 @@
 import { Component, inject, output } from '@angular/core';
-import { FinancasService, CompraParcelada } from '../../../core/financas.service';
-import { reais, nomeMes } from '../../../core/formato';
+import { FinancasService, CompraParcelada } from '../../../services/financas.service';
+import { reais, nomeMes } from '../../../services/formato';
 
 @Component({
   selector: 'app-lista-compras-parceladas',

@@ -1,6 +1,6 @@
 import { Component, inject, input } from '@angular/core';
-import { FinancasService, Pessoa } from '../../../core/financas.service';
-import { reais, nomeMes } from '../../../core/formato';
+import { FinancasService, Pessoa } from '../../../services/financas.service';
+import { reais, nomeMes } from '../../../services/formato';
 
 @Component({
   selector: 'app-comprometido-pessoa',

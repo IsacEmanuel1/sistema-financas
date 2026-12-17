@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FinancasService } from '../../core/financas.service';
-import { reais, nomeMes } from '../../core/formato';
+import { FinancasService } from '../../services/financas.service';
+import { reais, nomeMes } from '../../services/formato';
 import { SeletorCartao } from '../../shared/seletor-cartao/seletor-cartao';
 import { CardPessoaFatura } from './card-pessoa-fatura/card-pessoa-fatura';
 

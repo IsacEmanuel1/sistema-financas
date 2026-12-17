@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FinancasService } from '../../core/financas.service';
-import { reais, nomeMes } from '../../core/formato';
+import { FinancasService } from '../../services/financas.service';
+import { reais, nomeMes } from '../../services/formato';
 import { ResumoPessoa } from './resumo-pessoa/resumo-pessoa';
 import { LancamentosRecentes } from './lancamentos-recentes/lancamentos-recentes';
 

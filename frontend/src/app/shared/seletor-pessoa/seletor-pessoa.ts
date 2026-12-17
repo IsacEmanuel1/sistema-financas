@@ -1,6 +1,6 @@
 import { Component, inject, input, model } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FinancasService } from '../../core/financas.service';
+import { FinancasService } from '../../services/financas.service';
 
 @Component({
   selector: 'app-seletor-pessoa',

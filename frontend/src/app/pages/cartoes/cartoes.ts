@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { FinancasService, Cartao } from '../../core/financas.service';
+import { FinancasService, Cartao } from '../../services/financas.service';
 import { CardCartao } from './card-cartao/card-cartao';
 import { FormularioCartao } from './formulario-cartao/formulario-cartao';
 

@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { FinancasService } from '../../core/financas.service';
+import { FinancasService } from '../../services/financas.service';
 import { ComprometidoPessoa } from './comprometido-pessoa/comprometido-pessoa';
 
 @Component({

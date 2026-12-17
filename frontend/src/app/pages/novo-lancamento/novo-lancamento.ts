@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { FinancasService } from '../../core/financas.service';
-import { reais } from '../../core/formato';
+import { FinancasService } from '../../services/financas.service';
+import { reais } from '../../services/formato';
 import { SeletorPessoa } from '../../shared/seletor-pessoa/seletor-pessoa';
 import { SeletorCartao } from '../../shared/seletor-cartao/seletor-cartao';
 

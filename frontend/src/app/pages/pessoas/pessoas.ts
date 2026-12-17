@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { FinancasService, Pessoa } from '../../core/financas.service';
+import { FinancasService, Pessoa } from '../../services/financas.service';
 import { ListaPessoas } from './lista-pessoas/lista-pessoas';
 import { FormularioPessoa } from './formulario-pessoa/formulario-pessoa';
 
