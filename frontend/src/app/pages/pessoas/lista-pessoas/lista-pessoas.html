@@ -1,0 +1,19 @@
+<div class="card">
+  <table>
+    <thead><tr><th>Nome</th><th class="num">Total do mês</th>
+      <th class="num">Comprometido futuro</th><th></th></tr></thead>
+    <tbody>
+      @for (p of svc.pessoas(); track p.id) {
+        <tr>
+          <td>{{ p.nome }}</td>
+          <td class="num">{{ reais(svc.totalPessoaMes(p.id, mes())) }}</td>
+          <td class="num">{{ reais(svc.totalComprometido(p.id)) }}</td>
+          <td class="botoes">
+            <button class="pequeno secundario" (click)="editar.emit(p)">Editar</button>
+            <button class="pequeno perigo" (click)="excluir.emit(p)">Excluir</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

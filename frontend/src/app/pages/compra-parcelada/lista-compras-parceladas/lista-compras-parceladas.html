@@ -1,0 +1,27 @@
+<div class="card lista">
+  <h2>Compras parceladas cadastradas</h2>
+  @if (svc.comprasParceladas().length === 0) { <p class="vazio">Nenhuma compra parcelada.</p> }
+  @else {
+    <table>
+      <thead><tr><th>Descrição</th><th>Pessoa</th><th>Cartão</th><th class="num">Total</th>
+        <th>Parcelas</th><th></th></tr></thead>
+      <tbody>
+        @for (c of svc.comprasParceladas(); track c.id) {
+          <tr>
+            <td>{{ c.descricao }} @if (c.encerrada) { <span class="tag estorno">encerrada</span> }</td>
+            <td>{{ svc.pessoaNome(c.pessoaId) }}</td>
+            <td>{{ svc.cartaoNome(c.cartaoId) }}</td>
+            <td class="num">{{ reais(c.valorTotal) }}</td>
+            <td>{{ c.numeroParcelas }}x desde {{ nomeMes(svc.mesDe(c.data)) }}</td>
+            <td class="botoes">
+              @if (!c.encerrada) {
+                <button class="pequeno secundario" (click)="encerrar.emit(c)">Antecipar/cancelar</button>
+              }
+              <button class="pequeno perigo" (click)="excluir.emit(c)">Excluir</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

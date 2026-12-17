@@ -1,0 +1,18 @@
+<h1>Visão geral</h1>
+<p class="sub">{{ nomeMes(mes) }} — quanto cada pessoa gastou e o que já está comprometido.</p>
+<div class="grade">
+  @for (p of svc.pessoas(); track p.id) {
+    <app-resumo-pessoa [pessoa]="p" [mes]="mes" />
+  }
+  <div class="card">
+    <div class="rotulo">Total geral do mês</div>
+    <div class="valor">{{ reais(totalGeral()) }}</div>
+    <div class="detalhe">Soma de todas as pessoas e cartões</div>
+  </div>
+</div>
+<div class="acoes">
+  <a class="btn" routerLink="/novo-lancamento">+ Novo lançamento</a>
+  <a class="btn" routerLink="/compra-parcelada">+ Compra parcelada</a>
+  <a class="btn" routerLink="/fatura">Ver fatura</a>
+</div>
+<app-lancamentos-recentes [lancamentos]="recentes()" />

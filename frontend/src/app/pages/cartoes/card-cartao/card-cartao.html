@@ -1,0 +1,10 @@
+<div class="card">
+  <div class="rotulo">{{ cartao().nome }}</div>
+  <div class="valor">{{ reais(svc.totalFatura(cartao().id, mes())) }}</div>
+  <div class="detalhe">Fatura do mês · Limite {{ reais(cartao().limite) }}<br>
+    Fecha dia {{ cartao().diaFechamento }} · Vence dia {{ cartao().diaVencimento }}</div>
+  <div class="acoes">
+    <button class="pequeno secundario" (click)="editar.emit(cartao())">Editar</button>
+    <button class="pequeno perigo" (click)="excluir.emit(cartao())">Excluir</button>
+  </div>
+</div>

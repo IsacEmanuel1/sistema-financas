@@ -1,0 +1,20 @@
+<div class="card recentes">
+  <h2>Lançamentos recentes</h2>
+  <table>
+    <thead><tr><th>Data</th><th>Descrição</th><th>Pessoa</th><th>Cartão</th><th class="num">Valor</th></tr></thead>
+    <tbody>
+      @for (l of lancamentos(); track l.id) {
+        <tr>
+          <td>{{ dataBr(l.data) }}</td>
+          <td>{{ l.descricao }}
+            @if (l.tipo === 'parcela') { <span class="tag parcela">{{ l.parcelaAtual }}/{{ l.totalParcelas }}</span> }
+            @if (l.tipo === 'estorno') { <span class="tag estorno">estorno</span> }
+          </td>
+          <td>{{ svc.pessoaNome(l.pessoaId) }}</td>
+          <td>{{ svc.cartaoNome(l.cartaoId) }}</td>
+          <td class="num" [class.negativo]="l.valor < 0">{{ reais(l.valor) }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

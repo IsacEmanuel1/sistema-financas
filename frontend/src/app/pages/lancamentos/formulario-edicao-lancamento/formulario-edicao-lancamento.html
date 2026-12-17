@@ -1,0 +1,16 @@
+<div class="card formulario edicao">
+  <h2>Editar lançamento</h2>
+  <label>Descrição</label><input [(ngModel)]="lancamento().descricao">
+  <div class="linha">
+    <div><label>Valor (R$)</label><input type="number" step="0.01" [(ngModel)]="lancamento().valor"></div>
+    <div><label>Data</label><input type="date" [(ngModel)]="lancamento().data"></div>
+  </div>
+  <div class="linha">
+    <div><app-seletor-pessoa [valor]="lancamento().pessoaId" (valorChange)="lancamento().pessoaId = $event" /></div>
+    <div><app-seletor-cartao [valor]="lancamento().cartaoId" (valorChange)="lancamento().cartaoId = $event" /></div>
+  </div>
+  <div class="acoes">
+    <button (click)="salvar.emit()">Salvar</button>
+    <button class="secundario" (click)="cancelar.emit()">Cancelar</button>
+  </div>
+</div>

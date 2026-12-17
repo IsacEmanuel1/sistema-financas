@@ -1,0 +1,10 @@
+<div class="card formulario formulario-pessoa">
+  <h2>{{ editando() ? 'Editar pessoa' : 'Nova pessoa' }}</h2>
+  <label>Nome</label>
+  <input [(ngModel)]="nome" placeholder="Ex.: Maria Isabel">
+  @if (erro()) { <p class="erro">{{ erro() }}</p> }
+  <div class="acoes">
+    <button (click)="salvar.emit()">{{ editando() ? 'Salvar' : 'Adicionar pessoa' }}</button>
+    @if (editando()) { <button class="secundario" (click)="cancelar.emit()">Cancelar</button> }
+  </div>
+</div>

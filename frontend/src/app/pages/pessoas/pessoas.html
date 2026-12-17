@@ -1,0 +1,5 @@
+<h1>Pessoas</h1>
+<p class="sub">Quem divide o cartão. Só o nome — essas pessoas não usam o sistema, você lança tudo.</p>
+<app-lista-pessoas [mes]="mes" (editar)="editar($event)" (excluir)="excluir($event)" />
+<app-formulario-pessoa [(nome)]="nome" [editando]="!!editando()" [erro]="erro()"
+  (salvar)="salvar()" (cancelar)="cancelar()" />

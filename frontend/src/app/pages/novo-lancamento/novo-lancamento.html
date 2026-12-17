@@ -1,0 +1,35 @@
+<h1>Novo lançamento</h1>
+<p class="sub">Gasto de uma pessoa, compra dividida metade/metade ou estorno do banco.</p>
+<div class="card formulario">
+  <label>Tipo</label>
+  <select [(ngModel)]="modo">
+    <option value="unico">Gasto de uma pessoa</option>
+    <option value="dividido">Compra dividida entre duas pessoas</option>
+    <option value="estorno">Estorno do banco (valor negativo)</option>
+  </select>
+  <label>Descrição</label>
+  <input [(ngModel)]="descricao" placeholder="Ex.: Uber, mercado, lanche">
+  <div class="linha">
+    <div><label>Valor total (R$)</label>
+      <input type="number" step="0.01" min="0" [(ngModel)]="valor"></div>
+    <div><label>Data</label><input type="date" [(ngModel)]="data"></div>
+  </div>
+  @if (modo === 'dividido') {
+    <div class="linha">
+      <div><app-seletor-pessoa rotulo="Pessoa 1" [(valor)]="pessoaId" /></div>
+      <div><app-seletor-pessoa rotulo="Pessoa 2" [(valor)]="pessoaBId" /></div>
+    </div>
+    @if (valor > 0) {
+      <p class="ok">Cada pessoa fica com {{ reais(valor / 2) }}.</p>
+    }
+  } @else {
+    <app-seletor-pessoa rotulo="Quem gastou" [(valor)]="pessoaId" />
+  }
+  <div class="linha">
+    <div><app-seletor-cartao [(valor)]="cartaoId" /></div>
+    <div><label>Categoria (opcional)</label>
+      <input [(ngModel)]="categoria" placeholder="Ex.: Transporte"></div>
+  </div>
+  @if (erro()) { <p class="erro">{{ erro() }}</p> }
+  <div class="acoes"><button (click)="salvar()">Salvar lançamento</button></div>
+</div>

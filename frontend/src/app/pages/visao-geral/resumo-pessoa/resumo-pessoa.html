@@ -1,0 +1,5 @@
+<div class="card">
+  <div class="rotulo">{{ pessoa().nome }} — total do mês</div>
+  <div class="valor">{{ reais(svc.totalPessoaMes(pessoa().id, mes())) }}</div>
+  <div class="detalhe">Comprometido nos próximos meses: {{ reais(svc.totalComprometido(pessoa().id)) }}</div>
+</div>

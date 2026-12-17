@@ -1,0 +1,12 @@
+<h1>Cartões</h1>
+<p class="sub">Cartões cadastrados, com limite, fechamento e vencimento da fatura.</p>
+<div class="grade">
+  @for (c of svc.cartoes(); track c.id) {
+    <app-card-cartao [cartao]="c" [mes]="mes"
+      (editar)="editar($event)" (excluir)="excluir($event)" />
+  }
+</div>
+<app-formulario-cartao [(nome)]="nome" [(limite)]="limite"
+  [(diaFechamento)]="diaFechamento" [(diaVencimento)]="diaVencimento"
+  [editando]="!!editando()" [erro]="erro()"
+  (salvar)="salvar()" (cancelar)="cancelar()" />

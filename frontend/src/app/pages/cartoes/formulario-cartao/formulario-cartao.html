@@ -1,0 +1,18 @@
+<div class="card formulario formulario-cartao">
+  <h2>{{ editando() ? 'Editar cartão' : 'Novo cartão' }}</h2>
+  <label>Nome do cartão</label>
+  <input [(ngModel)]="nome" placeholder="Ex.: Nubank">
+  <div class="linha">
+    <div><label>Limite (R$)</label>
+      <input type="number" step="0.01" min="0" [(ngModel)]="limite"></div>
+    <div><label>Dia de fechamento</label>
+      <input type="number" min="1" max="31" [(ngModel)]="diaFechamento"></div>
+    <div><label>Dia de vencimento</label>
+      <input type="number" min="1" max="31" [(ngModel)]="diaVencimento"></div>
+  </div>
+  @if (erro()) { <p class="erro">{{ erro() }}</p> }
+  <div class="acoes">
+    <button (click)="salvar.emit()">{{ editando() ? 'Salvar' : 'Adicionar cartão' }}</button>
+    @if (editando()) { <button class="secundario" (click)="cancelar.emit()">Cancelar</button> }
+  </div>
+</div>

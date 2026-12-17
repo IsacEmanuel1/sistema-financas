@@ -1,0 +1,16 @@
+<div class="layout">
+  <aside>
+    <div class="logo">◉ Finanças</div>
+    <nav>
+      <a routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">Visão geral</a>
+      <a routerLink="/lancamentos" routerLinkActive="ativo">Lançamentos</a>
+      <a routerLink="/novo-lancamento" routerLinkActive="ativo">Novo lançamento</a>
+      <a routerLink="/compra-parcelada" routerLinkActive="ativo">Compra parcelada</a>
+      <a routerLink="/fatura" routerLinkActive="ativo">Fatura</a>
+      <a routerLink="/comprometido" routerLinkActive="ativo">Comprometido futuro</a>
+      <a routerLink="/pessoas" routerLinkActive="ativo">Pessoas</a>
+      <a routerLink="/cartoes" routerLinkActive="ativo">Cartões</a>
+    </nav>
+  </aside>
+  <main><router-outlet /></main>
+</div>

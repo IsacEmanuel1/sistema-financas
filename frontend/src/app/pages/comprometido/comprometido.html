@@ -1,0 +1,7 @@
+<h1>Comprometido futuro</h1>
+<p class="sub">Parcelas já agendadas nos próximos meses, por pessoa.</p>
+<div class="grade">
+  @for (p of svc.pessoas(); track p.id) {
+    <app-comprometido-pessoa [pessoa]="p" />
+  }
+</div>

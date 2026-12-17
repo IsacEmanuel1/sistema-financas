@@ -1,12 +1,12 @@
 import { Routes } from '@angular/router';
-import { VisaoGeral } from './pages/visao-geral';
-import { Lancamentos } from './pages/lancamentos';
-import { NovoLancamento } from './pages/novo-lancamento';
-import { CompraParcelada } from './pages/compra-parcelada';
-import { Fatura } from './pages/fatura';
-import { Comprometido } from './pages/comprometido';
-import { Pessoas } from './pages/pessoas';
-import { Cartoes } from './pages/cartoes';
+import { VisaoGeral } from './pages/visao-geral/visao-geral';
+import { Lancamentos } from './pages/lancamentos/lancamentos';
+import { NovoLancamento } from './pages/novo-lancamento/novo-lancamento';
+import { CompraParcelada } from './pages/compra-parcelada/compra-parcelada';
+import { Fatura } from './pages/fatura/fatura';
+import { Comprometido } from './pages/comprometido/comprometido';
+import { Pessoas } from './pages/pessoas/pessoas';
+import { Cartoes } from './pages/cartoes/cartoes';
 
 export const routes: Routes = [
   { path: '', component: VisaoGeral, title: 'Visão geral' },

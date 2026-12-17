@@ -1,0 +1,16 @@
+<div class="card">
+  <h2>{{ pessoa().nome }}</h2>
+  <div class="total">{{ reais(svc.totalComprometido(pessoa().id)) }}</div>
+  @if (svc.comprometidoFuturo(pessoa().id).length === 0) {
+    <p class="vazio">Nenhuma parcela futura.</p>
+  } @else {
+    <table>
+      <thead><tr><th>Mês</th><th class="num">Parcelas</th></tr></thead>
+      <tbody>
+        @for (m of svc.comprometidoFuturo(pessoa().id); track m.mes) {
+          <tr><td>{{ nomeMes(m.mes) }}</td><td class="num">{{ reais(m.valor) }}</td></tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

@@ -1,0 +1,14 @@
+<h1>Lançamentos</h1>
+<p class="sub">Todos os gastos lançados, com filtro por pessoa, cartão e mês.</p>
+<div class="filtros">
+  <div><app-seletor-pessoa [(valor)]="filtroPessoa" opcaoTodas="Todas" /></div>
+  <div><app-seletor-cartao [(valor)]="filtroCartao" opcaoTodos="Todos" /></div>
+  <div><label>Mês</label><input type="month" [(ngModel)]="filtroMes"></div>
+  <div class="novo"><a class="btn" routerLink="/novo-lancamento">+ Novo lançamento</a></div>
+</div>
+<app-lista-lancamentos [lancamentos]="filtrados()" [total]="totalFiltrado()"
+  (editar)="editar($event)" (excluir)="excluir($event)" />
+@if (editando(); as e) {
+  <app-formulario-edicao-lancamento [lancamento]="e"
+    (salvar)="salvarEdicao()" (cancelar)="editando.set(null)" />
+}

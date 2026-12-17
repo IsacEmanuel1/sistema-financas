@@ -1,0 +1,5 @@
+<label>{{ rotulo() }}</label>
+<select [(ngModel)]="valor">
+  @if (opcaoTodos()) { <option [ngValue]="0">{{ opcaoTodos() }}</option> }
+  @for (c of svc.cartoes(); track c.id) { <option [ngValue]="c.id">{{ c.nome }}</option> }
+</select>

@@ -1,0 +1,15 @@
+<div class="card">
+  <div class="rotulo">{{ pessoa().nome }}</div>
+  <div class="valor">{{ reais(svc.totalPessoaMes(pessoa().id, mes(), cartaoId())) }}</div>
+  <div class="detalhe">
+    Já pagou: {{ reais(svc.pagoPessoaMes(pessoa().id, cartaoId(), mes())) }} ·
+    Falta: {{ reais(falta()) }}
+  </div>
+  <div class="acoes">
+    @if (falta() > 0) {
+      <button class="pequeno" (click)="marcarPago.emit(pessoa().id)">Marcar como pago</button>
+    } @else if (svc.pagoPessoaMes(pessoa().id, cartaoId(), mes()) > 0) {
+      <button class="pequeno secundario" (click)="desmarcar.emit(pessoa().id)">Desmarcar pagamento</button>
+    }
+  </div>
+</div>

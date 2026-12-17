@@ -1,0 +1,22 @@
+<h1>Fatura</h1>
+<p class="sub">Total da fatura por cartão e quanto cada pessoa deve — e já pagou.</p>
+<div class="filtros">
+  <div><app-seletor-cartao [(valor)]="cartaoId" /></div>
+  <div><label>Mês</label><input type="month" [(ngModel)]="mes"></div>
+</div>
+<div class="grade">
+  <div class="card">
+    <div class="rotulo">Total da fatura — {{ nomeMes(mes) }}</div>
+    <div class="valor">{{ reais(svc.totalFatura(cartaoId, mes)) }}</div>
+    <div class="detalhe">{{ svc.cartaoNome(cartaoId) }} · fechamento dia {{ cartao()?.diaFechamento }},
+      vencimento dia {{ cartao()?.diaVencimento }}</div>
+  </div>
+  @for (p of svc.pessoas(); track p.id) {
+    <app-card-pessoa-fatura [pessoa]="p" [cartaoId]="cartaoId" [mes]="mes"
+      (marcarPago)="marcarPago($event)" (desmarcar)="desmarcar($event)" />
+  }
+</div>
+<p class="sub nota">
+  A soma dos totais de todas as pessoas é igual ao total da fatura.
+  Se não bater com a fatura do banco, faltou lançar alguma compra.
+</p>
